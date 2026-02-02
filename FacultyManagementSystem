@@ -1,0 +1,57 @@
+class FacultyManagementSystem:
+    def __init__(self):
+        self.faculty_members = {}  # Dictionary to store faculty members
+
+    def add_faculty(self, name, department, position):
+        faculty_id = len(self.faculty_members) + 1
+        self.faculty_members[faculty_id] = {
+            "name": name,
+            "department": department,
+            "position": position
+        }
+        return f"Faculty member '{name}' added successfully with ID {faculty_id}"
+
+    def view_faculty(self):
+        if not self.faculty_members:
+            print("No faculty members found.")
+        else:
+            print("\nList of Faculty Members:")
+            for faculty_id, info in self.faculty_members.items():
+                print(
+                    f"ID: {faculty_id}, "
+                    f"Name: {info['name']}, "
+                    f"Department: {info['department']}, "
+                    f"Position: {info['position']}"
+                )
+
+
+def main():
+    fms = FacultyManagementSystem()
+
+    while True:
+        print("\nFaculty Management System")
+        print("1. Add Faculty Member")
+        print("2. View Faculty Members")
+        print("3. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == '1':
+            name = input("Enter faculty member's name: ")
+            department = input("Enter faculty member's department: ")
+            position = input("Enter faculty member's position: ")
+            print(fms.add_faculty(name, department, position))
+
+        elif choice == '2':
+            fms.view_faculty()
+
+        elif choice == '3':
+            print("Exiting...")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
+
+
+if __name__ == "__main__":
+    main()
